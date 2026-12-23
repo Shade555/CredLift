@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-canvas: #F6F8FB;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F1B2D;
+  --color-muted: #5A6B82;
+  --color-border-soft: #E4E9F2;
+  --color-accent: #2D5BFF;
+  --color-emerald-brand: #0F9D7A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Crisp custom range slider styling */
+input[type="range"].credlift-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E4E9F2;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].credlift-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2D5BFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 27, 45, 0.25);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].credlift-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].credlift-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2D5BFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 27, 45, 0.25);
+}
+
+/* Soft subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media print {
+  aside,
+  .no-print {
+    display: none !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
 }
