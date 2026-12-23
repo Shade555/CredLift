@@ -179,7 +179,7 @@ export function LoanSavingsView({ data }: LoanSavingsViewProps) {
         <div className="space-y-4 lg:col-span-7">
           {result && (
             <>
-              <div className="rounded-2xl bg-gradient-to-br from-[#0F1B2D] via-[#132944] to-[#0B3B36] p-6 text-white shadow-sm">
+              <div className="anim-gradient-hero card-lift rounded-2xl bg-gradient-to-br from-[#0F1B2D] via-[#132944] to-[#0B3B36] p-6 text-white shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
                   <TrendingDown className="h-4 w-4" />
                   Net Lifetime Interest Saved (After Refi Fees)
@@ -262,7 +262,7 @@ export function LoanSavingsView({ data }: LoanSavingsViewProps) {
                         fill="#FEE2E2"
                         fillOpacity={0.35}
                         strokeWidth={2}
-                        isAnimationActive={false}
+                        animationDuration={450}
                       />
                       <Area
                         type="monotone"
@@ -272,7 +272,7 @@ export function LoanSavingsView({ data }: LoanSavingsViewProps) {
                         fill="#D1FAE5"
                         fillOpacity={0.45}
                         strokeWidth={2.5}
-                        isAnimationActive={false}
+                        animationDuration={550}
                       />
                     </AreaChart>
                   </ResponsiveContainer>

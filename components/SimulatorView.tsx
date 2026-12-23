@@ -281,7 +281,7 @@ export function SimulatorView({
             <button
               onClick={handleSaveScenario}
               disabled={saving}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0F1B2D] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1E293B] disabled:opacity-60"
+              className="btn-tactile inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0F1B2D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1E293B] disabled:opacity-60"
             >
               <BookmarkPlus className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Save"}
@@ -291,7 +291,7 @@ export function SimulatorView({
 
         {/* Right: Live Result Panel */}
         <div className="space-y-4 lg:col-span-6">
-          <div className="rounded-2xl border border-[#E4E9F2] bg-white p-5 shadow-xs">
+          <div className="card-lift rounded-2xl border border-[#E4E9F2] bg-white p-5 shadow-xs">
             <div className="mb-1 flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[#5A6B82]">
                 Live Simulated Score

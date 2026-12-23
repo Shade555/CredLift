@@ -160,7 +160,7 @@ export function PayoffOptimizerView({ data }: PayoffOptimizerViewProps) {
                 key={s.id}
                 type="button"
                 onClick={() => setActiveStrategyId(s.id)}
-                className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition ${
+                className={`card-lift flex flex-col justify-between rounded-2xl border p-5 text-left ${
                   isSelected
                     ? "border-[#2D5BFF] bg-white shadow-md ring-2 ring-[#2D5BFF]/15"
                     : "border-[#E4E9F2] bg-white hover:border-[#CBD5E1]"
@@ -326,8 +326,8 @@ export function PayoffOptimizerView({ data }: PayoffOptimizerViewProps) {
                     strokeDasharray="4 4"
                     label={{ value: "30%", position: "right", fontSize: 10, fontWeight: 700, fill: "#047857" }}
                   />
-                  <Bar dataKey="Before" fill="#CBD5E1" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-                  <Bar dataKey="After" fill="#2D5BFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="Before" fill="#CBD5E1" radius={[6, 6, 0, 0]} animationDuration={400} />
+                  <Bar dataKey="After" fill="#2D5BFF" radius={[6, 6, 0, 0]} animationDuration={480} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

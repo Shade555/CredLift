@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# separate local presentation deck (not pushed to GitHub)
+/presentation-deck/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

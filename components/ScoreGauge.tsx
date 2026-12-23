@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { getScoreBand } from "@/lib/scoring/constants";
 
 interface ScoreGaugeProps {
@@ -15,7 +16,6 @@ interface ScoreGaugeProps {
 function scoreToAngleDeg(score: number): number {
   const clamped = Math.max(300, Math.min(900, score));
   const t = (clamped - 300) / 600;
-  // Map 300 -> 180° (left) to 900 -> 0° (right)
   return 180 - t * 180;
 }
 
@@ -39,6 +39,40 @@ function describeArc(
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
+/**
+ * Smoothly interpolates displayed gauge score using requestAnimationFrame
+ * with an ease-out-expo curve for crisp 60fps sweeps.
+ */
+function useAnimatedNumber(target: number, durationMs = 680): number {
+  const [value, setValue] = useState(target);
+  const fromRef = useRef(target);
+
+  useEffect(() => {
+    const startVal = fromRef.current;
+    if (startVal === target) return;
+
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / durationMs);
+      const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      const next = startVal + (target - startVal) * eased;
+      setValue(next);
+      fromRef.current = next;
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [target, durationMs]);
+
+  return value;
+}
+
 export function ScoreGauge({
   score,
   projectedScore,
@@ -48,8 +82,10 @@ export function ScoreGauge({
   size = "lg",
   subtitle,
 }: ScoreGaugeProps) {
-  const displayScore = projectedScore !== undefined ? projectedScore : score;
-  const band = getScoreBand(displayScore);
+  const targetDisplay = projectedScore !== undefined ? projectedScore : score;
+  const animatedValue = useAnimatedNumber(targetDisplay, 640);
+  const roundedDisplay = Math.round(animatedValue);
+  const band = getScoreBand(targetDisplay);
   const delta = projectedScore !== undefined ? projectedScore - score : 0;
 
   const width = size === "lg" ? 310 : 250;
@@ -59,7 +95,7 @@ export function ScoreGauge({
   const r = size === "lg" ? 116 : 92;
   const strokeWidth = size === "lg" ? 16 : 13;
 
-  const markerPoint = polarToCartesian(cx, cy, r, scoreToAngleDeg(displayScore));
+  const markerPoint = polarToCartesian(cx, cy, r, scoreToAngleDeg(animatedValue));
   const basePoint =
     projectedScore !== undefined
       ? polarToCartesian(cx, cy, r, scoreToAngleDeg(score))
@@ -85,7 +121,7 @@ export function ScoreGauge({
         viewBox={`0 0 ${width} ${height}`}
         className="overflow-visible"
         role="img"
-        aria-label={`Credit score ${displayScore} out of 900 (${band.label})`}
+        aria-label={`Credit score ${targetDisplay} out of 900 (${band.label})`}
       >
         {/* Subtle band backdrop track */}
         {segments.map((seg) => (
@@ -102,12 +138,22 @@ export function ScoreGauge({
 
         {/* Active filled progress arc */}
         <path
-          d={describeArc(cx, cy, r, 300, Math.max(305, Math.min(900, displayScore)))}
+          d={describeArc(cx, cy, r, 300, Math.max(305, Math.min(900, animatedValue)))}
           fill="none"
           stroke={band.color}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
-          className="transition-all duration-500 ease-out"
+          style={{ transition: "stroke 320ms ease" }}
+        />
+
+        {/* Soft glow halo around active marker */}
+        <circle
+          cx={markerPoint.x}
+          cy={markerPoint.y}
+          r={size === "lg" ? 15 : 13}
+          fill={band.color}
+          fillOpacity={0.14}
+          style={{ transition: "fill 320ms ease" }}
         />
 
         {/* Previous score anchor marker when simulating */}
@@ -130,20 +176,15 @@ export function ScoreGauge({
           fill="#FFFFFF"
           stroke={band.color}
           strokeWidth={4}
-          className="transition-all duration-500 ease-out"
-          style={{ filter: "drop-shadow(0 2px 4px rgba(15,27,45,0.22))" }}
+          style={{
+            filter: "drop-shadow(0 2px 4px rgba(15,27,45,0.22))",
+            transition: "stroke 320ms ease",
+          }}
         />
 
         {/* Target score notch */}
         {targetPoint && (
-          <g>
-            <circle
-              cx={targetPoint.x}
-              cy={targetPoint.y}
-              r={4}
-              fill="#0F1B2D"
-            />
-          </g>
+          <circle cx={targetPoint.x} cy={targetPoint.y} r={4} fill="#0F1B2D" />
         )}
 
         {/* Scale labels */}
@@ -164,7 +205,7 @@ export function ScoreGauge({
           900
         </text>
 
-        {/* Center score value */}
+        {/* Center animated score value */}
         <text
           x={cx}
           y={cy - (size === "lg" ? 28 : 22)}
@@ -173,7 +214,7 @@ export function ScoreGauge({
             size === "lg" ? "text-[54px]" : "text-[44px]"
           }`}
         >
-          {displayScore}
+          {roundedDisplay}
         </text>
 
         {/* Delta badge when simulating or subtitle */}
@@ -182,7 +223,7 @@ export function ScoreGauge({
             x={cx}
             y={cy - (size === "lg" ? 2 : 0)}
             textAnchor="middle"
-            className={`text-[13px] font-bold tabular-nums ${
+            className={`text-[13px] font-bold tabular-nums transition-colors duration-300 ${
               delta > 0 ? "fill-[#0F9D7A]" : "fill-[#DC2626]"
             }`}
           >
@@ -202,7 +243,7 @@ export function ScoreGauge({
 
       <div className="-mt-1 flex flex-wrap items-center justify-center gap-2">
         <span
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-300"
           style={{ backgroundColor: band.bgTint, color: band.color }}
         >
           <span

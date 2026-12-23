@@ -14,10 +14,222 @@
 
 :root {
   color-scheme: light;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ================= Smooth Keyframe Library ================= */
+
+@keyframes cl-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cl-view-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cl-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cl-scale-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cl-slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cl-slide-in-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cl-toast-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cl-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cl-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cl-pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes cl-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.anim-view {
+  animation: cl-view-enter 0.42s var(--ease-out-expo) both;
+}
+
+.anim-fade-up {
+  animation: cl-fade-up 0.52s var(--ease-out-expo) both;
+}
+
+.anim-fade-in {
+  animation: cl-fade-in 0.24s ease-out both;
+}
+
+.anim-scale-in {
+  animation: cl-scale-in 0.28s var(--ease-out-expo) both;
+}
+
+.anim-drawer-right {
+  animation: cl-slide-in-right 0.34s var(--ease-out-expo) both;
+}
+
+.anim-drawer-left {
+  animation: cl-slide-in-left 0.3s var(--ease-out-expo) both;
+}
+
+.anim-toast {
+  animation: cl-toast-up 0.32s var(--ease-spring) both;
+}
+
+.anim-dropdown {
+  transform-origin: top center;
+  animation: cl-dropdown-in 0.2s var(--ease-out-expo) both;
+}
+
+.anim-bar-grow {
+  transform-origin: left center;
+  animation: cl-bar-fill 0.72s var(--ease-out-expo) both;
+}
+
+.anim-live-dot {
+  position: relative;
+}
+
+.anim-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: cl-pulse-ring 2.4s ease-out infinite;
+}
+
+.anim-gradient-hero {
+  background-size: 200% 200%;
+  animation: cl-gradient-shift 12s ease-in-out infinite;
+}
+
+/* Staggered reveal delays */
+.delay-1 { animation-delay: 45ms; }
+.delay-2 { animation-delay: 95ms; }
+.delay-3 { animation-delay: 145ms; }
+.delay-4 { animation-delay: 195ms; }
+.delay-5 { animation-delay: 245ms; }
+.delay-6 { animation-delay: 295ms; }
+
+/* Tactile card hover lift + crisp press */
+.card-lift {
+  transition:
+    transform 0.24s var(--ease-out-expo),
+    box-shadow 0.24s var(--ease-out-expo),
+    border-color 0.2s ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 26px -10px rgba(15, 27, 45, 0.12), 0 2px 6px -2px rgba(15, 27, 45, 0.05);
+  border-color: #CBD5E1;
+}
+
+.btn-tactile {
+  transition:
+    transform 0.16s var(--ease-out-expo),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+/* Smooth icon nudge on group hover */
+.arrow-nudge {
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.group:hover .arrow-nudge,
+.btn-tactile:hover .arrow-nudge {
+  transform: translate3d(3px, 0, 0);
 }
 
 /* Crisp custom range slider styling */
@@ -29,6 +241,11 @@ input[type="range"].credlift-slider {
   background: #E4E9F2;
   outline: none;
   cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+input[type="range"].credlift-slider:hover {
+  background: #D5DDEA;
 }
 
 input[type="range"].credlift-slider::-webkit-slider-thumb {
@@ -39,12 +256,17 @@ input[type="range"].credlift-slider::-webkit-slider-thumb {
   border-radius: 9999px;
   background: #2D5BFF;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 27, 45, 0.25);
-  transition: transform 0.12s ease;
+  box-shadow: 0 2px 6px rgba(45, 91, 255, 0.32), 0 1px 3px rgba(15, 27, 45, 0.2);
+  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
 }
 
 input[type="range"].credlift-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.18);
+  box-shadow: 0 0 0 6px rgba(45, 91, 255, 0.14), 0 2px 6px rgba(45, 91, 255, 0.35);
+}
+
+input[type="range"].credlift-slider:active::-webkit-slider-thumb {
+  transform: scale(1.06);
 }
 
 input[type="range"].credlift-slider::-moz-range-thumb {
@@ -53,7 +275,17 @@ input[type="range"].credlift-slider::-moz-range-thumb {
   border-radius: 9999px;
   background: #2D5BFF;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(15, 27, 45, 0.25);
+  box-shadow: 0 2px 6px rgba(45, 91, 255, 0.32);
+  transition: transform 0.18s var(--ease-spring);
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Soft subtle scrollbars */
@@ -87,5 +319,9 @@ input[type="range"].credlift-slider::-moz-range-thumb {
   }
   body {
     background: #FFFFFF !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

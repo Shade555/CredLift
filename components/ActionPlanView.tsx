@@ -90,7 +90,7 @@ export function ActionPlanView({ data, onToggleAction }: ActionPlanViewProps) {
           </div>
           <div className="h-3 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#2D5BFF] to-[#0F9D7A] transition-all duration-500"
+              className="anim-bar-grow h-full rounded-full bg-gradient-to-r from-[#2D5BFF] to-[#0F9D7A] transition-all duration-500"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -152,10 +152,10 @@ export function ActionPlanView({ data, onToggleAction }: ActionPlanViewProps) {
                 <div
                   key={item.id}
                   onClick={() => !isBusy && handleToggle(item)}
-                  className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition ${
+                  className={`card-lift flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 ${
                     item.isCompleted
                       ? "border-emerald-200/80 bg-emerald-50/40"
-                      : "border-[#E4E9F2] bg-white hover:border-[#2D5BFF]/40 hover:shadow-xs"
+                      : "border-[#E4E9F2] bg-white hover:border-[#2D5BFF]/40"
                   } ${isBusy ? "opacity-60" : ""}`}
                 >
                   <button

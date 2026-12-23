@@ -225,7 +225,7 @@ export function CredLiftApp() {
         </button>
 
         {switcherOpen && (
-          <div className="absolute left-3.5 right-3.5 z-30 mt-1.5 overflow-hidden rounded-xl border border-[#E4E9F2] bg-white shadow-xl">
+          <div className="anim-dropdown absolute left-3.5 right-3.5 z-30 mt-1.5 overflow-hidden rounded-xl border border-[#E4E9F2] bg-white shadow-xl">
             <div className="max-h-72 overflow-y-auto py-1">
               {profiles.map((p) => (
                 <button
@@ -329,11 +329,14 @@ export function CredLiftApp() {
           Methodology &amp; API Docs
         </button>
         <div className="flex items-center justify-center gap-1.5 pt-1 text-[10px] font-medium text-[#64748B]">
-          <Database
-            className={`h-3 w-3 ${
-              dataSource === "neon_postgres" ? "text-[#0F9D7A]" : "text-amber-600"
+          <span
+            className={`anim-live-dot h-2 w-2 rounded-full ${
+              dataSource === "neon_postgres"
+                ? "bg-[#0F9D7A] text-[#0F9D7A]"
+                : "bg-amber-500 text-amber-500"
             }`}
           />
+          <Database className="h-3 w-3 opacity-60" />
           {dataSource === "neon_postgres"
             ? "Synced with Neon Postgres"
             : "Demo Memory Mode"}
@@ -353,10 +356,10 @@ export function CredLiftApp() {
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0F1B2D]/40"
+            className="anim-fade-in fixed inset-0 bg-[#0F1B2D]/40 backdrop-blur-[1px]"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 h-full w-[264px] bg-white shadow-2xl">
+          <aside className="anim-drawer-left relative z-10 h-full w-[264px] bg-white shadow-2xl">
             <button
               onClick={() => setMobileNavOpen(false)}
               className="absolute right-3 top-4 rounded-lg p-1 text-[#5A6B82]"
@@ -402,42 +405,41 @@ export function CredLiftApp() {
             </div>
           ) : detail ? (
             <>
-              {view === "overview" && (
-                <OverviewView key={detail.profile.id} data={detail} onNavigate={setView} />
-              )}
-              {view === "actions" && (
-                <ActionPlanView
-                  key={detail.profile.id}
-                  data={detail}
-                  onToggleAction={handleToggleAction}
-                />
-              )}
-              {view === "simulator" && (
-                <SimulatorView
-                  key={detail.profile.id}
-                  data={detail}
-                  onScenarioSaved={handleScenarioSaved}
-                  onDeleteScenario={handleDeleteScenario}
-                />
-              )}
-              {view === "payoff" && (
-                <PayoffOptimizerView key={detail.profile.id} data={detail} />
-              )}
-              {view === "refinance" && (
-                <LoanSavingsView key={detail.profile.id} data={detail} />
-              )}
-              {view === "accounts" && (
-                <AccountsView
-                  key={detail.profile.id}
-                  data={detail}
-                  onDataUpdated={(updated) => {
-                    setDetail(updated);
-                    loadProfilesList(updated.profile.id);
-                  }}
-                  onResetDemo={handleResetDemo}
-                  onToast={showToast}
-                />
-              )}
+              <div key={`${view}-${detail.profile.id}`} className="anim-view">
+                {view === "overview" && (
+                  <OverviewView data={detail} onNavigate={setView} />
+                )}
+                {view === "actions" && (
+                  <ActionPlanView
+                    data={detail}
+                    onToggleAction={handleToggleAction}
+                  />
+                )}
+                {view === "simulator" && (
+                  <SimulatorView
+                    data={detail}
+                    onScenarioSaved={handleScenarioSaved}
+                    onDeleteScenario={handleDeleteScenario}
+                  />
+                )}
+                {view === "payoff" && (
+                  <PayoffOptimizerView data={detail} />
+                )}
+                {view === "refinance" && (
+                  <LoanSavingsView data={detail} />
+                )}
+                {view === "accounts" && (
+                  <AccountsView
+                    data={detail}
+                    onDataUpdated={(updated) => {
+                      setDetail(updated);
+                      loadProfilesList(updated.profile.id);
+                    }}
+                    onResetDemo={handleResetDemo}
+                    onToast={showToast}
+                  />
+                )}
+              </div>
 
               <footer className="mt-10 border-t border-[#E4E9F2] pt-4 text-[11px] leading-relaxed text-[#64748B]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -475,7 +477,8 @@ export function CredLiftApp() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-[#0F1B2D] px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+        <div className="anim-toast fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl bg-[#0F1B2D] px-4 py-2.5 text-xs font-semibold text-white shadow-xl ring-1 ring-white/10">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
           {toast}
         </div>
       )}

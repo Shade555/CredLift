@@ -116,10 +116,10 @@ export function CreateProfileModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-[#0F1B2D]/45 backdrop-blur-[2px]"
+        className="anim-fade-in fixed inset-0 bg-[#0F1B2D]/45 backdrop-blur-[2px]"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-xl rounded-2xl border border-[#E4E9F2] bg-white shadow-2xl">
+      <div className="anim-scale-in relative z-10 w-full max-w-xl rounded-2xl border border-[#E4E9F2] bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#E4E9F2] px-6 py-4">
           <div>
             <h2 className="text-base font-bold text-[#0F1B2D]">

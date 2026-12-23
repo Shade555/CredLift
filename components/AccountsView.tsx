@@ -363,10 +363,10 @@ export function AccountsView({
       {showAdd && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-[#0F1B2D]/45 backdrop-blur-[2px]"
+            className="anim-fade-in fixed inset-0 bg-[#0F1B2D]/45 backdrop-blur-[2px]"
             onClick={() => setShowAdd(false)}
           />
-          <div className="relative z-10 w-full max-w-lg rounded-2xl border border-[#E4E9F2] bg-white p-6 shadow-2xl">
+          <div className="anim-scale-in relative z-10 w-full max-w-lg rounded-2xl border border-[#E4E9F2] bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-base font-bold text-[#0F1B2D]">
                 Add Credit Card or Loan

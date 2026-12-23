@@ -67,10 +67,10 @@ export function MethodologyDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-[#0F1B2D]/40 backdrop-blur-[2px]"
+        className="anim-fade-in fixed inset-0 bg-[#0F1B2D]/40 backdrop-blur-[2px]"
         onClick={onClose}
       />
-      <aside className="relative z-10 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl">
+      <aside className="anim-drawer-right relative z-10 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-[#E4E9F2] px-6 py-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2D5BFF]">
