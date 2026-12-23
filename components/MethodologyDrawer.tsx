@@ -101,10 +101,12 @@ export function MethodologyDrawer({
               Educational Simulation Disclaimer
             </div>
             TransUnion CIBIL, Experian, Equifax, and CRIF High Mark use
-            proprietary statistical bureau models. CredLift models widely
-            published Indian scoring weights (300–900 scale) and displays an
-            honest ±9 pt confidence band for guidance and financial planning —
-            not an official bureau score.
+            proprietary statistical bureau models whose exact formulas are not
+            public. CredLift uses illustrative, transparent heuristic weights
+            (35/30/15/10/10, 300–900 scale) inspired by widely cited credit
+            literacy pillars, plus a heuristic ±9 pt display margin (±14 pts for
+            thin-file NTC profiles) to avoid false precision. Not an official
+            bureau score or live bank quote.
           </div>
 
           <section>

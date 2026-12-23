@@ -332,6 +332,31 @@ export function LoanSavingsView({ data }: LoanSavingsViewProps) {
               </tbody>
             </table>
           </div>
+
+          {/* Transparent Calculation Assumptions */}
+          <details className="mt-4 rounded-xl border border-[#E4E9F2] bg-[#FAFBFD] px-4 py-3 text-xs text-[#475569]">
+            <summary className="cursor-pointer font-bold text-[#0F1B2D]">
+              View calculation assumptions, formulas &amp; RBI foreclosure note
+            </summary>
+            <ul className="mt-2.5 space-y-1.5 leading-relaxed">
+              <li>
+                <strong>EMI formula:</strong> Standard reducing-balance formula{" "}
+                <code className="font-mono text-[11px]">P &times; r &times; (1+r)^n / ((1+r)^n - 1)</code>{" "}
+                holding remaining tenure constant (no artificial tenure extension).
+              </li>
+              <li>
+                <strong>Switching costs &amp; RBI rule:</strong> Under RBI guidelines, floating-rate home loans to individual borrowers carry{" "}
+                <strong>0% foreclosure/prepayment penalty</strong>. Estimated fee ({processingFeePct.toFixed(2)}% of principal, capped at ₹35,000) covers lender processing, legal, valuation &amp; MODT stamp charges.
+              </li>
+              <li>
+                <strong>Rate-tier assumption:</strong> Score-band interest rates (800+: 7.75%, 750–799: 8.20%, 700–749: 8.75%, 650–699: 9.45%) are illustrative planning benchmarks, not live bank offers. Actual quotes depend on lender spread, income, LTV ratio, and repo rate.
+              </li>
+              <li>
+                <strong>Break-even calculation:</strong>{" "}
+                <code className="font-mono text-[11px]">ceil(transferFee / monthlyEmiSavings)</code>. Returns N/A when the target rate is not lower than your current rate.
+              </li>
+            </ul>
+          </details>
         </div>
       )}
     </div>

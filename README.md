@@ -127,9 +127,11 @@ npx tsx --test tests/scoring.test.ts
 
 ---
 
-## Educational Disclaimer
+## Educational & Financial Disclaimer
 
-> TransUnion CIBIL, Experian, Equifax, and CRIF High Mark use proprietary statistical models. CredLift implements a transparent, deterministic weighted model on the 300–900 Indian scale with honest confidence ranges (`±9 pts`) for educational planning and financial literacy — **not** an official credit bureau score. Loan interest rates shown are illustrative benchmarks.
+> TransUnion CIBIL, Experian, Equifax, and CRIF High Mark use proprietary statistical models whose exact formulas are not public. CredLift uses illustrative, transparent **heuristic weights (35/30/15/10/10)** on the 300–900 Indian scale inspired by widely cited credit-literacy pillars, plus a heuristic **±9 pt display margin** (±14 pts for thin-file NTC profiles) to avoid false precision — **not** an official credit bureau score or statistically calibrated confidence interval. Loan rates are illustrative benchmarks (constant tenure, 0% RBI floating-rate foreclosure fee for individual borrowers, editable processing/legal/MODT fee capped at ₹35,000).
+>
+> **Verification:** `tests/scoring.test.ts` includes **26 unit & edge-case tests** covering monotonicity, zero/negative input clamps, single-card utilization spikes, empty credit history, card-closure balance displacement, payoff conservation, EMI reducing-balance convergence, fee caps, and Zod API schema validation.
 
 ---
 
