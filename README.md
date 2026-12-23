@@ -1,6 +1,8 @@
 # CredLift — Indian Credit Score Diagnostics, Simulator & Loan Savings
 
 > **Full-stack credit health platform** built for the **Vittancial Technovations Pvt. Ltd. (Sure)** Full Stack Developer task: *"Create a solution that helps users improve their credit score."*
+>
+> **Live App:** [https://credlift-five.vercel.app](https://credlift-five.vercel.app) &nbsp;·&nbsp; **Submission Deck:** [`CredLift_Sure_Submission.pdf`](./CredLift_Sure_Submission.pdf)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-0F1B2D?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-2D5BFF?logo=typescript&logoColor=white)
